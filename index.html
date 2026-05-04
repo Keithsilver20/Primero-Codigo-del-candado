@@ -106,5 +106,40 @@
         </div>
     </div>
 
+<script>
+    // Función para crear el sonido de glitch analógico
+    function producirSonidoGlitch() {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        oscillator.type = 'square'; // Onda cuadrada para ese sonido robótico/sucio
+        oscillator.frequency.setValueAtTime(Math.random() * 400 + 50, audioCtx.currentTime);
+        
+        // El sonido dura muy poco, como un chispazo
+        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.1);
+    }
+
+    // Ejecutar el sonido de forma aleatoria sincronizado con el parpadeo visual
+    setInterval(() => {
+        if (Math.random() > 0.8) { // 20% de probabilidad de sonar en cada intervalo
+            producirSonidoGlitch();
+        }
+    }, 200);
+
+    // Los navegadores bloquean el audio hasta que el usuario interactúa.
+    // Esto activa el sistema de audio al primer clic o toque.
+    document.body.addEventListener('click', () => {
+        producirSonidoGlitch();
+    }, { once: true });
+</script>
+    
 </body>
 </html>
