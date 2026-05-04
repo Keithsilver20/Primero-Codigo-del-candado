@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragmento de Realidad</title>
+    <style>
+        /* Fondo negro total y reseteo */
+        body, html {
+            background-color: #000;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            color: #d32f2f;
+        }
+
+        /* Contenedor con efecto Glitch en toda la pantalla */
+        .pantalla-glitch {
+            position: relative;
+            text-align: center;
+            width: 100%;
+            animation: glitch-pantalla 3s infinite; /* Sacudida global */
+        }
+
+        /* Animación de sacudida y distorsión de pantalla */
+        @keyframes glitch-pantalla {
+            0% { transform: translate(0); }
+            1% { transform: translate(-5px, 2px) skewX(5deg); }
+            2% { transform: translate(5px, -2px) skewX(-5deg); }
+            3% { transform: translate(0); }
+            100% { transform: translate(0); }
+        }
+
+        /* Capas de interferencia (ruido visual) */
+        .ruido {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1),
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .mensaje-emocional {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #eee;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 2px 2px #000;
+        }
+
+        .digito {
+            display: block;
+            font-size: 10rem;
+            font-weight: bold;
+            color: #d32f2f;
+            /* El número también tiene su propia distorsión */
+            animation: glitch-numero 0.5s infinite;
+        }
+
+        @keyframes glitch-numero {
+            0% { text-shadow: 2px 0 red, -2px 0 blue; }
+            50% { text-shadow: -2px 0 red, 2px 0 blue; }
+            100% { text-shadow: 2px 0 red, -2px 0 blue; }
+        }
+
+        .nota-pie {
+            font-size: 0.9rem;
+            color: #444;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ruido"></div>
+
+    <div class="pantalla-glitch">
+        <div class="mensaje-emocional">
+            <p>Ya casii, espero no haberte estresado. Recuerda fijarte bien, a veces hace falta "voltear" algunas cosas pa encontrar lo que falta.</p>
+        </div>
+        
+        <div class="codigo-secreto">
+            <span class="digito">7</span> 
+        </div>
+
+        <div class="nota-pie">
+            ESTE ES EL PRIMER DIGITO. <br> 
+            LO HICISTE BIEN, PERO AUN FALTAN DOS NUMEROS MAS JSJSKJ.
+        </div>
+    </div>
+
+</body>
+</html>
